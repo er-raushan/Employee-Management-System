@@ -7,7 +7,7 @@ const Login = () => {
   const submitHandler = (e) => {
     e.preventDefault();
     console.log(`Email is ${email}`);
-    console.log(`Email is ${password}`);
+    console.log(`Password is ${password}`);
     setemail('');
     setpassword('')
   };
@@ -31,7 +31,7 @@ const Login = () => {
           />
 
           <input
-            value={password}
+            value={password} minLength={6}
             onChange={(e) => {
               setpassword(e.target.value);
             }}
