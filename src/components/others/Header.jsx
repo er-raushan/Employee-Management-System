@@ -1,10 +1,10 @@
 import React from 'react'
 
-const Header = () => {
+const Header = ({name}) => {
   return (
     <div className='flex justify-between item-end '>
         <h1 className='text-2xl font-medium '>Hello, <br />
-        <span className='text-3xl font-semibold'>Raushan 👌</span>
+        <span className='text-3xl font-semibold'>{name} 👌</span>
         
         </h1>
         

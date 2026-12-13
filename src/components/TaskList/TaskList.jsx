@@ -1,14 +1,29 @@
 import React from "react";
+import SingleTask from "./SingleTask";
 
-const TaskList = () => {
+
+function randomColor(){
+  let bgColor='#';
+  for(let i=1;i<=6;i++){
+    bgColor=bgColor + parseInt(Math.random()*10)
+  }
+  return bgColor
+}
+// console.log(randomColor())
+
+const TaskList = ({allTask}) => { 
+
+  console.log(allTask);
   return (
     <div
       id="tasklist"
       className=" h-[55%] mt-10 w-full py-5  flex items-center justify-start gap-2 nowrap overflow-x-auto "
     >
 
+      {allTask.map((eachtask)=><SingleTask oneTask={eachtask} forbgcolor={randomColor}/>)}
+   
 
-      <div className="h-full w-75 shrink-0 bg-yellow-600 rounded-xl p-5 ">
+      {/* <div className="h-full w-75 shrink-0 bg-yellow-600 rounded-xl p-5 ">
         <div className="flex justify-between">
           <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
           <h4 className="text-white text-sm">20 Feb 2024</h4>
@@ -20,20 +35,6 @@ const TaskList = () => {
           vel expedita consequatur ad culpa.
         </p>
       </div>
-
-            <div className="h-full w-75 shrink-0 bg-pink-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
 
 
 
@@ -160,7 +161,7 @@ const TaskList = () => {
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
           vel expedita consequatur ad culpa.
         </p>
-      </div>
+      </div> */}
 
 
 
