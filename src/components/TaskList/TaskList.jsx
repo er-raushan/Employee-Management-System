@@ -21,8 +21,6 @@ const TaskList = () => {
         </p>
       </div>
 
-
-
             <div className="h-full w-75 shrink-0 bg-pink-600 rounded-xl p-5 ">
         <div className="flex justify-between">
           <h3 className="bg-red-600 px-2 rounded-lg">High</h3>

@@ -8,12 +8,8 @@ const App = () => {
     <>
 
     {/* <Login /> */}
-    {/* <EmployeeDashboard/> */}
-    <AdminDashboard />
-    
-    
-    
-    
+    <EmployeeDashboard/>
+    {/* <AdminDashboard /> */}
     
     </>
   )
