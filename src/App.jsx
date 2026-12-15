@@ -5,7 +5,10 @@ import AdminDashboard from "./components/Dashboard/AdminDashboard";
 import { AuthContext } from "./context/AuthProvider";
 
 const App = () => {
-const authData=useContext(AuthContext);
+const {userData}=useContext(AuthContext);
+// console.log(authData)
+
+
 
 let [User, setUser] = useState(null);
 const [loggedInUser, setloggedInUser] = useState(null)
@@ -28,16 +31,16 @@ useEffect(() => {
 
   const handleLogin = (email, password) => {
     
-    if (authData.Admin.some((e)=>email===e.email && password===e.password)) {
-      const empp=authData.Admin.find((e)=>email===e.email && password===e.password)
+    if (userData.Admin.some((e)=>email===e.email && password===e.password)) {
+      const empp=userData.Admin.find((e)=>email===e.email && password===e.password)
       if(empp){
       setUser("admin");
       setadminData(empp);
       localStorage.setItem("UserLogin",JSON.stringify({role:"admin",emp:empp}));
     }
     } 
-    else if (authData.Employee.some((e)=>email==e.email && password==e.password)) {
-      const emp=authData.Employee.find((e)=>email==e.email && password==e.password)
+    else if (userData.Employee.some((e)=>email==e.email && password==e.password)) {
+      const emp=userData.Employee.find((e)=>email==e.email && password==e.password)
         
           if(emp){
           localStorage.setItem("UserLogin",JSON.stringify({role:"employee",emp:emp}));
