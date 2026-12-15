@@ -5,9 +5,7 @@ import { getLocalStrage, setLocalStrage } from "../../utils/LocalStorage";
 
 const CreateTask = () => {
 
-// const {Employee}={...useContext(AuthContext)}
-// console.log(Employee)
-
+const {userData, setuserData}=useContext(AuthContext)
 
   const [giveTask, setgiveTask] = useState("");
   const [taskDate, settaskDate] = useState("");
@@ -19,18 +17,24 @@ const CreateTask = () => {
   const SubmitCreateTaskHandler = (e) => {
     const data = JSON.parse(localStorage.getItem("employees"));
     e.preventDefault();
-    setNewTask({giveTask:giveTask,description:description,taskDate:taskDate,category:category,active: false,newTask: true,completed: false,failed: false, });
+    setNewTask({taskTitle:giveTask,taskDescription:description,taskDate:taskDate,category:category,active: false,newTask: true,completed: false,failed: false, });
 
     if (data.some((nameMatch) => assignTo == nameMatch.name)) {
           data.forEach((emp)=>{
             if(emp.name==assignTo){
               emp.tasks.push(NewTask);
               emp.taskCounts["newTask"]+=1
+              console.log(emp);
             }
           })
-        getLocalStrage()
+
         localStorage.setItem("employees",JSON.stringify(data))
-        console.log(data)
+      console.log(NewTask)
+        setuserData(()=>{
+          const {Employee, Admin, randomColor}={...userData}
+            return {Admin,randomColor,Employee:data}
+        })
+          console.log(userData.Employee)
       }
 
 

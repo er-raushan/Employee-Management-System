@@ -4,7 +4,7 @@ import { AuthContext } from "../../context/AuthProvider";
 import EmployeeShownatAdmin from "./EmployeeShownatAdmin";
 
 const AllTask = () => {
-  const allemp = useContext(AuthContext);
+  const {userData} = useContext(AuthContext);
 
   return (
     <div
@@ -23,9 +23,9 @@ const AllTask = () => {
 
 
 <div  id="AllTask" className="h-50 overflow-auto w-full">
-      {allemp.Employee.map((e, idx) => {
+      {userData.Employee.map((e, idx) => {
         return (
-          <EmployeeShownatAdmin key={idx} e={e} bgcolor={allemp.randomColor} />
+          <EmployeeShownatAdmin key={idx} e={e} bgcolor={userData.randomColor} />
         );
       })}
 </div>
