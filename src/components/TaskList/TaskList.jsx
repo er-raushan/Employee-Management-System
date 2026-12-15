@@ -1,171 +1,34 @@
 import React from "react";
-import SingleTask from "./SingleTask";
+import AcceptTask from "./AcceptTask";
+import CompleteTask from "./CompleteTask";
+import NewTask from "./NewTask";
+import FailedTask from "./FailedTask";
 
-
-function randomColor(){
-  let bgColor='#';
-  for(let i=1;i<=6;i++){
-    bgColor=bgColor + parseInt(Math.random()*10)
+function randomColor() {
+  let bgColor = "#";
+  for (let i = 1; i <= 6; i++) {
+    bgColor = bgColor + parseInt(Math.random() * 10);
   }
-  return bgColor
+  return bgColor;
 }
 // console.log(randomColor())
 
-const TaskList = ({allTask}) => { 
+const TaskList = ({ allTask }) => {
 
-  console.log(allTask);
+
   return (
     <div
       id="tasklist"
       className=" h-[55%] mt-10 w-full py-5  flex items-center justify-start gap-2 nowrap overflow-x-auto "
     >
 
-      {allTask.map((eachtask)=><SingleTask oneTask={eachtask} forbgcolor={randomColor}/>)}
-   
+{allTask.map((task,idx)=>{
+ if(task.active){return <AcceptTask key={idx} forbgcolor={randomColor} task={task} /> }
 
-      {/* <div className="h-full w-75 shrink-0 bg-yellow-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-            <div className="h-full w-75 shrink-0 bg-cyan-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-violet-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-purple-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-pink-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-gray-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-green-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div>
-
-
-
-
-
-
-
-            <div className="h-full w-75 shrink-0 bg-blue-600 rounded-xl p-5 ">
-        <div className="flex justify-between">
-          <h3 className="bg-red-600 px-2 rounded-lg">High</h3>
-          <h4 className="text-white text-sm">20 Feb 2024</h4>
-        </div>
-        <h2 className="text-2xl mt-6 font-semibold">Make Project For resume</h2>
-
-        <p className="mt-2 text-sm">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum laborum
-          vel expedita consequatur ad culpa.
-        </p>
-      </div> */}
-
-
-
-
+ if(task.newTask){return <NewTask key={idx} forbgcolor={randomColor} task={task}  />}
+ if(task.completed){return  <CompleteTask key={idx}  forbgcolor={randomColor} task={task}  />}
+ if(task.failed){return <FailedTask key={idx}  forbgcolor={randomColor} task={task} /> }
+})}
     </div>
   );
 };

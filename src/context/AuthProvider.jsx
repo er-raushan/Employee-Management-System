@@ -1,26 +1,29 @@
 import React, { createContext, useEffect, useState } from 'react'
-import { getLocalStrage } from '../utils/LocalStorage';
-
+import { getLocalStrage,setLocalStrage } from '../utils/LocalStorage';
 
 export const AuthContext=createContext();
 
-
+function randomColor() {
+  let bgColor = "#";
+  for (let i = 1; i <= 6; i++) {
+    bgColor = bgColor + parseInt(Math.random() * 10);
+  }
+  return bgColor;
+}
 const AuthProvider = ({children}) => {
 
-    const [userData, setuserData] = useState(null)
+  const [userData, setuserData] = useState(null)
+
     useEffect(()=>{
-         const {Employee,Admin}={...getLocalStrage()}
-         setuserData({Employee,Admin});
+        setLocalStrage();
+        const {Employee,Admin}={...getLocalStrage()}
+         setuserData({Employee,Admin,randomColor});
     },[])
-
-    
-
-
 
   return (
     <>
 
-    <AuthContext.Provider value={userData}>
+    <AuthContext.Provider value={userData} >
             {children}
     </AuthContext.Provider>
     

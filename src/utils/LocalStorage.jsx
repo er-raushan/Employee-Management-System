@@ -1,10 +1,15 @@
-
 const employees = [
   {
     id: 1,
     name: "Aarav Sharma",
     email: "aarav.sharma@gmail.com",
     password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1
+    },
     tasks: [
       {
         active: true,
@@ -53,6 +58,12 @@ const employees = [
     name: "Priya Verma",
     email: "priya.verma@gmail.com",
     password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1
+    },
     tasks: [
       {
         active: true,
@@ -66,7 +77,7 @@ const employees = [
       },
       {
         active: false,
-        newTask: false,
+        newTask: true,
         completed: true,
         failed: false,
         taskTitle: "Write Documentation",
@@ -87,7 +98,7 @@ const employees = [
       {
         active: false,
         newTask: false,
-        completed: false,
+        completed: true,
         failed: true,
         taskTitle: "Database Setup",
         taskDescription: "Configure MongoDB database connection.",
@@ -101,6 +112,12 @@ const employees = [
     name: "Rohan Kumar",
     email: "rohan.kumar@gmail.com",
     password: "123",
+    taskCounts: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1
+    },
     tasks: [
       {
         active: true,
@@ -149,6 +166,12 @@ const employees = [
     name: "Sneha Singh",
     email: "sneha.singh@gmail.com",
     password: "123",
+    taskCounts: {
+      active: 2,
+      newTask: 1,
+      completed: 3,
+      failed: 1
+    },
     tasks: [
       {
         active: true,
@@ -197,6 +220,12 @@ const employees = [
     name: "Aditya Raj",
     email: "aditya.raj@gmail.com",
     password: "123",
+    taskCounts: {
+      active: 4,
+      newTask: 2,
+      completed: 1,
+      failed: 3
+    },
     tasks: [
       {
         active: true,
@@ -242,29 +271,26 @@ const employees = [
   }
 ];
 
+
 const Admin = [
   {
     id: 1,
     name: "Rahul Mehta",
-    email: "rahul.mehta@company.com",
+    email: "admin@g.com",
     password: "123"
   }
 ];
 
 
-
-
 export const setLocalStrage=()=>{
     localStorage.setItem("employees",JSON.stringify(employees))
     localStorage.setItem("Admin",JSON.stringify(Admin))
-
 }
 
 export const getLocalStrage=()=>{
         const Employee= JSON.parse(localStorage.getItem("employees"));
         const Admin= JSON.parse(localStorage.getItem("Admin"));
         return {Employee,Admin}
-
 }
 
 

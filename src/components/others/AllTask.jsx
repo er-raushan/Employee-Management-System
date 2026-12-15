@@ -1,64 +1,35 @@
 import React from "react";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
+import EmployeeShownatAdmin from "./EmployeeShownatAdmin";
 
 const AllTask = () => {
+  const allemp = useContext(AuthContext);
+
   return (
-    <div id='AllTask'className="bg-[#1c1c1c] p-5 rounded mt-5 overflow-auto h-[35%]">
+    <div
+     
+      className="bg-[#1c1c1c] p-5 rounded mt-5 w-full"
+    >
 
 
-      <div className="bg-green-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
+    <div className=" bg-red-400 mb-3 w-full flex justify-between rounded font-semibold">
+      <h5 className=" w-1/5  text-xl px-3 py-1">Employee Name</h5>
+      <h5 className=" w-1/5 whitespace-nowrap text-center text-xl  py-1">Active</h5>
+      <h5 className=" w-1/5 whitespace-nowrap text-center text-xl  py-1">NewTask</h5>
+      <h5 className=" w-1/5 whitespace-nowrap text-center text-xl  py-1">Completed</h5>
+      <h5 className=" w-1/5 whitespace-nowrap text-center text-xl  py-1">Failed</h5>
+    </div>
 
-      <div className="bg-red-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
 
-      <div className="bg-blue-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
+<div  id="AllTask" className="h-50 overflow-auto w-full">
+      {allemp.Employee.map((e, idx) => {
+        return (
+          <EmployeeShownatAdmin key={idx} e={e} bgcolor={allemp.randomColor} />
+        );
+      })}
+</div>
 
-      <div className="bg-cyan-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-      <div className="bg-yellow-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-
-      <div className="bg-emerald-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-      <div className="bg-pink-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-      <div className="bg-green-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-      <div className="bg-green-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
-      <div className="bg-purple-400 mb-2 py-2 px-4 flex justify-between rounded">
-        <h2>Raushan</h2>
-        <h3>Make a UI design</h3>
-        <h5>Status</h5>
-      </div>
     </div>
   );
 };
