@@ -2,7 +2,7 @@ const employees = [
   {
     id: 1,
     name: "Aarav Sharma",
-    email: "aarav.sharma@gmail.com",
+    email: "user@gmail.com",
     password: "123",
     taskCounts: {
       active: 2,
