@@ -27,7 +27,7 @@ const Login = ({handleLogin}) => {
             required
             className="border-2 outline-none border-emerald-700 py-2.5 rounded-full placeholder:text-gray-400 px-6"
             type="email"
-            placeholder="email- user@gmail.com"
+            placeholder="D.mail: user@gmail.com"
           />
 
           <input
@@ -38,7 +38,7 @@ const Login = ({handleLogin}) => {
             required
             className="border-2 outline-none border-emerald-700 py-2.5 rounded-full px-6 placeholder:text-gray-400 mt-2 "
             type="password"
-            placeholder="Your password : 123"
+            placeholder="D.pass : 123"
           />
 
           <button
