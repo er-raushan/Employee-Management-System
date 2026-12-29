@@ -27,7 +27,7 @@ const Login = ({handleLogin}) => {
             required
             className="border-2 outline-none border-emerald-700 py-2.5 rounded-full placeholder:text-gray-400 px-6"
             type="email"
-            placeholder="Enter Your email"
+            placeholder="user@gmail.com"
           />
 
           <input
